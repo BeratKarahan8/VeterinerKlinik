@@ -1,0 +1,24 @@
+@* Menünün sağ tarafı: giriş yapılmışsa kullanıcı adı ve çıkış, yapılmamışsa giriş/kayıt bağlantıları *@
+<ul class="navbar-nav">
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <li class="nav-item">
+            <span class="nav-link text-dark">@User.Identity.Name</span>
+        </li>
+        <li class="nav-item">
+            @* Çıkış veri değiştiren bir işlem olduğu için link değil POST formu *@
+            <form asp-controller="Hesap" asp-action="Cikis" method="post" class="d-inline">
+                <button type="submit" class="nav-link btn btn-link text-dark">Çıkış</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Hesap" asp-action="Giris">Giriş Yap</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Hesap" asp-action="Kayit">Üye Ol</a>
+        </li>
+    }
+</ul>
