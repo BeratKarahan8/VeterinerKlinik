@@ -1,0 +1,10 @@
+@model List<AsiKaydi>
+<div class="asi-uyari">
+    <strong>Yaklaşan aşılar</strong>
+    <ul class="mb-0">
+        @foreach (var asi in Model)
+        {
+            <li>@asi.Hayvan?.Ad — @asi.AsiAdi, sonraki doz @asi.SonrakiDozTarihi?.ToString("dd.MM.yyyy")</li>
+        }
+    </ul>
+</div>
