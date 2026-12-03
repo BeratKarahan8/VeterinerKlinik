@@ -1,0 +1,11 @@
+@model SilOnayVM
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+<h2>@Model.Baslik</h2>
+<p>@Model.Aciklama</p>
+<form asp-controller="@Model.Controller" asp-action="@Model.Action" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a class="btn btn-outline-secondary" href="@Model.DonusAdresi">Vazgeç</a>
+</form>

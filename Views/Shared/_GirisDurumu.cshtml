@@ -3,7 +3,7 @@
     @if (User.Identity != null && User.Identity.IsAuthenticated)
     {
         <li class="nav-item">
-            <span class="nav-link text-dark">@User.Identity.Name</span>
+            <a class="nav-link text-dark" asp-controller="Hesap" asp-action="Profil">@User.Identity.Name</a>
         </li>
         <li class="nav-item">
             @* Çıkış veri değiştiren bir işlem olduğu için link değil POST formu *@
