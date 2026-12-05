@@ -8,4 +8,8 @@ namespace VeterinerKlinik.Models;
 public class Kullanici : IdentityUser
 {
     public string AdSoyad { get; set; } = "";
+
+    // MCP istemcisi bu anahtarı "Authorization: Bearer ..." diye gönderir.
+    // Anahtar veritabanında durur, kaynak koduna yazılmaz.
+    public string? McpAnahtari { get; set; }
 }
