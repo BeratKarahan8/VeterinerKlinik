@@ -1,0 +1,29 @@
+@model List<Hizmet>
+<h2>Hizmetler</h2>
+@if (User.IsInRole(Roller.Admin))
+{
+    <p><a class="btn btn-success" asp-action="Ekle">Yeni hizmet</a></p>
+}
+<table class="table bg-white">
+    <thead>
+        <tr><th>Ad</th><th>Klinik</th><th>Süre</th><th>Ücret</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td>@h.Ad<br /><span class="text-muted">@h.Aciklama</span></td>
+                <td>@h.Klinik?.Ad</td>
+                <td>@h.SureDakika dk</td>
+                <td><ucret deger="@h.Ucret" /></td>
+                <td>
+                    @if (User.IsInRole(Roller.Admin))
+                    {
+                        <a asp-action="Duzenle" asp-route-id="@h.Id">Düzenle</a>
+                        <a asp-action="Sil" asp-route-id="@h.Id">Sil</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

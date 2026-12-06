@@ -24,9 +24,9 @@ public static class BaslangicVerisi
 
         // Ödevde istenen admin hesabı.
         await KullaniciHazirla(kullaniciYoneticisi, "b241210103@sakarya.edu.tr", "Berat Karahan", "sau", Roller.Admin);
-        var elif = await KullaniciHazirla(kullaniciYoneticisi, "elif.yilmaz@pati.local", "Elif Yılmaz", "Hekim123", Roller.Veteriner);
-        var mehmet = await KullaniciHazirla(kullaniciYoneticisi, "mehmet.kaya@pati.local", "Mehmet Kaya", "Hekim123", Roller.Veteriner);
-        var ayse = await KullaniciHazirla(kullaniciYoneticisi, "ayse.demir@pati.local", "Ayşe Demir", "Uye12345", Roller.Uye);
+        var busra = await KullaniciHazirla(kullaniciYoneticisi, "busra.karakas@pati.local", "Büşra Karakaş", "Hekim123", Roller.Veteriner);
+        var berat = await KullaniciHazirla(kullaniciYoneticisi, "berat.karahan@pati.local", "Berat Karahan", "Hekim123", Roller.Veteriner);
+        var baran = await KullaniciHazirla(kullaniciYoneticisi, "baran.mizan@pati.local", "Baran Mizan", "Uye12345", Roller.Uye);
 
         if (await db.Klinikler.AnyAsync())
             return;
@@ -49,34 +49,34 @@ public static class BaslangicVerisi
         var tiras = HizmetEkle(db, klinik.Id, "Tıraş ve bakım", "Tüy bakımı", 60, 800);
         await db.SaveChangesAsync();
 
-        var hekimElif = new Hekim
+        var hekimBusra = new Hekim
         {
             KlinikId = klinik.Id,
-            KullaniciId = elif.Id,
-            AdSoyad = "Elif Yılmaz",
+            KullaniciId = busra.Id,
+            AdSoyad = "Büşra Karakaş",
             Uzmanlik = "Küçük hayvan",
             Hizmetler = new List<Hizmet> { muayene, asi, dis, tiras }
         };
-        var hekimMehmet = new Hekim
+        var hekimBerat = new Hekim
         {
             KlinikId = klinik.Id,
-            KullaniciId = mehmet.Id,
-            AdSoyad = "Mehmet Kaya",
+            KullaniciId = berat.Id,
+            AdSoyad = "Berat Karahan",
             Uzmanlik = "Cerrahi",
             Hizmetler = new List<Hizmet> { muayene, kisir }
         };
-        db.Hekimler.AddRange(hekimElif, hekimMehmet);
+        db.Hekimler.AddRange(hekimBusra, hekimBerat);
         await db.SaveChangesAsync();
 
         for (var gun = 1; gun <= 5; gun++)
-            db.Musaitlikler.Add(new Musaitlik { HekimId = hekimElif.Id, HaftaninGunu = gun, Baslangic = new TimeOnly(9, 0), Bitis = new TimeOnly(17, 0) });
-        db.Musaitlikler.Add(new Musaitlik { HekimId = hekimElif.Id, HaftaninGunu = 6, Baslangic = new TimeOnly(10, 0), Bitis = new TimeOnly(14, 0) });
-        db.Musaitlikler.Add(new Musaitlik { HekimId = hekimMehmet.Id, HaftaninGunu = 2, Baslangic = new TimeOnly(13, 0), Bitis = new TimeOnly(18, 0) });
-        db.Musaitlikler.Add(new Musaitlik { HekimId = hekimMehmet.Id, HaftaninGunu = 4, Baslangic = new TimeOnly(13, 0), Bitis = new TimeOnly(18, 0) });
+            db.Musaitlikler.Add(new Musaitlik { HekimId = hekimBusra.Id, HaftaninGunu = gun, Baslangic = new TimeOnly(9, 0), Bitis = new TimeOnly(17, 0) });
+        db.Musaitlikler.Add(new Musaitlik { HekimId = hekimBusra.Id, HaftaninGunu = 6, Baslangic = new TimeOnly(10, 0), Bitis = new TimeOnly(14, 0) });
+        db.Musaitlikler.Add(new Musaitlik { HekimId = hekimBerat.Id, HaftaninGunu = 2, Baslangic = new TimeOnly(13, 0), Bitis = new TimeOnly(18, 0) });
+        db.Musaitlikler.Add(new Musaitlik { HekimId = hekimBerat.Id, HaftaninGunu = 4, Baslangic = new TimeOnly(13, 0), Bitis = new TimeOnly(18, 0) });
 
         var pamuk = new EvcilHayvan
         {
-            SahipId = ayse.Id,
+            SahipId = baran.Id,
             Ad = "Pamuk",
             Tur = "Kedi",
             Irk = "British Shorthair",
@@ -99,7 +99,7 @@ public static class BaslangicVerisi
         {
             HayvanId = pamuk.Id,
             HizmetId = muayene.Id,
-            HekimId = hekimElif.Id,
+            HekimId = hekimBusra.Id,
             Baslangic = gecmis.Date.AddHours(11),
             SureDakika = muayene.SureDakika,
             Ucret = muayene.Ucret,
@@ -112,7 +112,7 @@ public static class BaslangicVerisi
         {
             HayvanId = pamuk.Id,
             HizmetId = muayene.Id,
-            HekimId = hekimElif.Id,
+            HekimId = hekimBusra.Id,
             Baslangic = gelecek.Date.AddHours(10),
             SureDakika = muayene.SureDakika,
             Ucret = muayene.Ucret,

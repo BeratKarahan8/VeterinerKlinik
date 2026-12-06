@@ -1,0 +1,22 @@
+@model List<Klinik>
+<h2>Klinikler</h2>
+<p><a class="btn btn-success" asp-action="Ekle">Yeni klinik</a></p>
+<table class="table bg-white">
+    <thead>
+        <tr><th>Ad</th><th>Telefon</th><th>Saat</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>@k.Ad<br /><span class="text-muted">@k.Adres</span></td>
+                <td>@k.Telefon</td>
+                <td>@k.Acilis.ToString("HH:mm") – @k.Kapanis.ToString("HH:mm")</td>
+                <td>
+                    <a asp-action="Duzenle" asp-route-id="@k.Id">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@k.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

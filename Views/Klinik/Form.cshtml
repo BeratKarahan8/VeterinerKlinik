@@ -1,0 +1,35 @@
+@model KlinikFormVM
+<h2>@(Model.Id == 0 ? "Klinik ekle" : "Klinik düzenle")</h2>
+<form asp-action="@(Model.Id == 0 ? "Ekle" : "Duzenle")" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label"></label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Adres" class="form-label"></label>
+        <input asp-for="Adres" class="form-control" />
+        <span asp-validation-for="Adres" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Telefon" class="form-label"></label>
+        <input asp-for="Telefon" class="form-control" />
+        <span asp-validation-for="Telefon" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Acilis" class="form-label"></label>
+            <input asp-for="Acilis" class="form-control" type="time" />
+            <span asp-validation-for="Acilis" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Kapanis" class="form-label"></label>
+            <input asp-for="Kapanis" class="form-control" type="time" />
+            <span asp-validation-for="Kapanis" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
