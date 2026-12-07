@@ -1,0 +1,57 @@
+@model Hekim
+<h2>@Model.AdSoyad</h2>
+<p>@Model.Uzmanlik<br />@Model.Klinik?.Ad (@Model.Klinik?.Acilis.ToString("HH:mm")–@Model.Klinik?.Kapanis.ToString("HH:mm"))</p>
+<p>Hizmetler: @string.Join(", ", Model.Hizmetler.Select(h => h.Ad))</p>
+
+<h3 class="h5">Müsaitlik</h3>
+<table class="table bg-white">
+    <thead><tr><th>Gün</th><th>Saat</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var m in Model.Musaitlikler.OrderBy(x => x.HaftaninGunu))
+        {
+            <tr>
+                <td>@GunAdlari.Yaz(m.HaftaninGunu)</td>
+                <td>@m.Baslangic.ToString("HH:mm") – @m.Bitis.ToString("HH:mm")</td>
+                <td>
+                    @if (User.IsInRole(Roller.Admin))
+                    {
+                        <form asp-action="MusaitlikSil" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@m.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (User.IsInRole(Roller.Admin))
+{
+    <h3 class="h5">Müsaitlik ekle</h3>
+    var form = new MusaitlikFormVM { HekimId = Model.Id };
+    <form asp-action="MusaitlikEkle" method="post" class="row g-2 align-items-end">
+        <input type="hidden" name="HekimId" value="@form.HekimId" />
+        <div class="col-md-3">
+            <label class="form-label">Gün</label>
+            <select name="HaftaninGunu" class="form-select">
+                @for (var i = 0; i < GunAdlari.Hepsi.Length; i++)
+                {
+                    <option value="@i">@GunAdlari.Hepsi[i]</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Başlangıç</label>
+            <input name="Baslangic" type="time" value="09:00" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Bitiş</label>
+            <input name="Bitis" type="time" value="17:00" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-success">Ekle</button>
+        </div>
+    </form>
+}
+<p class="mt-3"><a asp-action="Index">Listeye dön</a></p>

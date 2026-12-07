@@ -1,0 +1,58 @@
+@model HekimFormVM
+<h2>@(Model.YeniKayit ? "Hekim ekle" : "Hekim düzenle")</h2>
+<form asp-action="@(Model.YeniKayit ? "Ekle" : "Duzenle")" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="KlinikId" class="form-label"></label>
+        <select asp-for="KlinikId" asp-items="Model.Klinikler" class="form-select">
+            <option value="">Seçin</option>
+        </select>
+        <span asp-validation-for="KlinikId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AdSoyad" class="form-label"></label>
+        <input asp-for="AdSoyad" class="form-control" />
+        <span asp-validation-for="AdSoyad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Uzmanlik" class="form-label"></label>
+        <input asp-for="Uzmanlik" class="form-control" />
+        <span asp-validation-for="Uzmanlik" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Eposta" class="form-label"></label>
+        <input asp-for="Eposta" class="form-control" />
+        <span asp-validation-for="Eposta" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Parola" class="form-label"></label>
+        <input asp-for="Parola" class="form-control" />
+        <span asp-validation-for="Parola" class="text-danger"></span>
+        @if (!Model.YeniKayit)
+        {
+            <div class="form-text">Boş bırakırsanız parola değişmez.</div>
+        }
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Verebildiği hizmetler</label>
+        @foreach (var secenek in Model.HizmetSecenekleri)
+        {
+            var secili = Model.HizmetIdleri.Contains(int.Parse(secenek.Value!));
+            <div class="form-check">
+                @if (secili)
+                {
+                    <input class="form-check-input" type="checkbox" name="HizmetIdleri" value="@secenek.Value" id="hizmet_@secenek.Value" checked />
+                }
+                else
+                {
+                    <input class="form-check-input" type="checkbox" name="HizmetIdleri" value="@secenek.Value" id="hizmet_@secenek.Value" />
+                }
+                <label class="form-check-label" for="hizmet_@secenek.Value">@secenek.Text</label>
+            </div>
+        }
+        <span asp-validation-for="HizmetIdleri" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

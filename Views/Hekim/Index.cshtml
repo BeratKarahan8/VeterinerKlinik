@@ -1,0 +1,23 @@
+@model List<Hekim>
+<h2>Hekimler</h2>
+@if (User.IsInRole(Roller.Admin))
+{
+    <p><a class="btn btn-success" asp-action="Ekle">Yeni hekim</a></p>
+}
+<div class="row g-3">
+    @foreach (var h in Model)
+    {
+        <div class="col-md-6">
+            <div class="kart">
+                <h3 class="h5"><a asp-action="Detay" asp-route-id="@h.Id">@h.AdSoyad</a></h3>
+                <p class="mb-1">@h.Uzmanlik — @h.Klinik?.Ad</p>
+                <p class="mb-2 text-muted">@string.Join(", ", h.Hizmetler.Select(x => x.Ad))</p>
+                @if (User.IsInRole(Roller.Admin))
+                {
+                    <a asp-action="Duzenle" asp-route-id="@h.Id">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@h.Id">Sil</a>
+                }
+            </div>
+        </div>
+    }
+</div>
