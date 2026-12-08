@@ -1,14 +1,51 @@
-﻿@{
+﻿@model AnaSayfaVM
+@{
     ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center py-4">
-    <h1 class="display-5">Pati Veteriner Kliniği</h1>
-    <p class="lead">Evcil dostlarınızın sağlığı için online randevu ve hasta takip sistemi.</p>
-
-    @if (User.Identity == null || !User.Identity.IsAuthenticated)
+<div class="py-3">
+    <h1 class="display-6">Pati Veteriner Kliniği</h1>
+    <p class="lead">Evcil dostlarınız için randevu alın, aşı takvimini ve muayene notlarını buradan izleyin.</p>
+    @if (!string.IsNullOrEmpty(Model.SonHayvan))
+    {
+        <p class="text-muted">Son baktığınız hayvan: <strong>@Model.SonHayvan</strong></p>
+    }
+    @if (User.Identity?.IsAuthenticated != true)
     {
         <a asp-controller="Hesap" asp-action="Kayit" class="btn btn-success me-2">Üye Ol</a>
-        <a asp-controller="Hesap" asp-action="Giris" class="btn btn-outline-primary">Giriş Yap</a>
+        <a asp-controller="Hesap" asp-action="Giris" class="btn btn-outline-success">Giriş Yap</a>
+    }
+</div>
+
+<h2 class="h4 mt-4">Hizmetler</h2>
+<div class="row g-3">
+    @foreach (var hizmet in Model.Hizmetler)
+    {
+        <div class="col-md-4">
+            <div class="kart">
+                <h3 class="h5">@hizmet.Ad</h3>
+                <p class="mb-1 text-muted">@hizmet.Aciklama</p>
+                <p class="mb-1">@hizmet.SureDakika dakika</p>
+                <p class="mb-0"><ucret deger="@hizmet.Ucret" /></p>
+            </div>
+        </div>
+    }
+    @if (Model.Hizmetler.Count == 0)
+    {
+        <p>Henüz hizmet tanımlanmadı.</p>
+    }
+</div>
+
+<h2 class="h4 mt-4">Hekimler</h2>
+<div class="row g-3 mb-4">
+    @foreach (var hekim in Model.Hekimler)
+    {
+        <div class="col-md-4">
+            <div class="kart">
+                <h3 class="h5"><a asp-controller="Hekim" asp-action="Detay" asp-route-id="@hekim.Id">@hekim.AdSoyad</a></h3>
+                <p class="mb-1">@hekim.Uzmanlik</p>
+                <p class="mb-0 text-muted">@hekim.Klinik?.Ad</p>
+            </div>
+        </div>
     }
 </div>

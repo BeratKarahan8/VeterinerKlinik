@@ -1,0 +1,31 @@
+@model List<EvcilHayvan>
+<h2>Hayvanlar</h2>
+@if (User.IsInRole(Roller.Uye) || User.IsInRole(Roller.Admin))
+{
+    <p><a class="btn btn-success" asp-action="Ekle">Yeni hayvan</a></p>
+}
+<table class="table bg-white">
+    <thead><tr><th>Ad</th><th>Tür / ırk</th><th>Doğum</th><th>Kilo</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td><a asp-action="Detay" asp-route-id="@h.Id">@h.Ad</a></td>
+                <td>@h.Tur / @h.Irk</td>
+                <td>@h.DogumTarihi.ToString("dd.MM.yyyy")</td>
+                <td>@h.Kilo.ToString("0.##") kg</td>
+                <td>
+                    @if (User.IsInRole(Roller.Admin) || h.SahipId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value)
+                    {
+                        <a asp-action="Duzenle" asp-route-id="@h.Id">Düzenle</a>
+                        <a asp-action="Sil" asp-route-id="@h.Id">Sil</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@if (Model.Count == 0)
+{
+    <p>Kayıtlı hayvan yok.</p>
+}

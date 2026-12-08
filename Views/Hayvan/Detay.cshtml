@@ -1,0 +1,36 @@
+@model EvcilHayvan
+<h2>@Model.Ad</h2>
+<div class="row">
+    <div class="col-md-8">
+        <p>@Model.Tur / @Model.Irk</p>
+        <p>Doğum: @Model.DogumTarihi.ToString("dd.MM.yyyy") — @Model.Kilo.ToString("0.##") kg</p>
+        <p class="text-muted">Sahip: @Model.Sahip?.AdSoyad</p>
+    </div>
+    @if (!string.IsNullOrEmpty(Model.FotografYolu))
+    {
+        <div class="col-md-4">
+            <img src="@Model.FotografYolu" alt="@Model.Ad" class="img-fluid rounded" />
+        </div>
+    }
+</div>
+
+<h3 class="h5 mt-3">Aşı kayıtları</h3>
+<p><a class="btn btn-sm btn-success" asp-controller="Asi" asp-action="Ekle" asp-route-hayvanId="@Model.Id">Aşı ekle</a></p>
+<table class="table bg-white">
+    <thead><tr><th>Aşı</th><th>Yapıldığı tarih</th><th>Sonraki doz</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var a in Model.Asilar.OrderByDescending(x => x.YapildigiTarih))
+        {
+            <tr>
+                <td>@a.AsiAdi</td>
+                <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                <td>@(a.SonrakiDozTarihi?.ToString("dd.MM.yyyy") ?? "—")</td>
+                <td>
+                    <a asp-controller="Asi" asp-action="Duzenle" asp-route-id="@a.Id">Düzenle</a>
+                    <a asp-controller="Asi" asp-action="Sil" asp-route-id="@a.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p><a asp-action="Index">Listeye dön</a></p>

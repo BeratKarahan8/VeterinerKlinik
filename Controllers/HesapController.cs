@@ -45,6 +45,10 @@ public class HesapController : Controller
         }
 
         // Dönüş adresi sadece kendi sitemizin içindeyse oraya git (başka siteye yönlendirme saldırısı olmasın)
+        // Başka hesaptan kalan "son hayvan" bu kullanıcıda görünmesin.
+        HttpContext.Session.Remove("SonHayvan");
+        HttpContext.Session.Remove("SonHayvanSahip");
+
         if (!string.IsNullOrEmpty(donusAdresi) && Url.IsLocalUrl(donusAdresi))
             return Redirect(donusAdresi);
 
@@ -69,7 +73,8 @@ public class HesapController : Controller
             UserName = girdi.Eposta,
             Email = girdi.Eposta,
             AdSoyad = girdi.AdSoyad!,
-            PhoneNumber = girdi.Telefon
+            PhoneNumber = girdi.Telefon,
+            McpAnahtari = Guid.NewGuid().ToString("D")
         };
 
         var sonuc = await _kullaniciYoneticisi.CreateAsync(kullanici, girdi.Parola!);
@@ -100,6 +105,8 @@ public class HesapController : Controller
     [Authorize]
     public async Task<IActionResult> Cikis()
     {
+        HttpContext.Session.Remove("SonHayvan");
+        HttpContext.Session.Remove("SonHayvanSahip");
         await _girisYoneticisi.SignOutAsync();
         return RedirectToAction("Index", "Home");
     }
@@ -108,5 +115,23 @@ public class HesapController : Controller
     public IActionResult ErisimEngellendi()
     {
         return View();
+    }
+
+    // MCP anahtarını yalnızca kendi sahibine gösterir.
+    [Authorize]
+    public async Task<IActionResult> Profil()
+    {
+        var kullanici = await _kullaniciYoneticisi.GetUserAsync(User);
+        if (kullanici == null)
+            return Challenge();
+
+        if (string.IsNullOrEmpty(kullanici.McpAnahtari))
+        {
+            kullanici.McpAnahtari = Guid.NewGuid().ToString("D");
+            await _kullaniciYoneticisi.UpdateAsync(kullanici);
+        }
+
+        ViewData["Title"] = "Profilim";
+        return View(kullanici);
     }
 }

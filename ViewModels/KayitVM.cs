@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using VeterinerKlinik.Validation;
 
 namespace VeterinerKlinik.ViewModels;
 
@@ -8,6 +9,7 @@ public class KayitVM
 {
     [Required(ErrorMessage = "{0} zorunludur.")]
     [StringLength(60, MinimumLength = 3, ErrorMessage = "{0} {2}-{1} karakter olmalıdır.")]
+    [BuyukHarfleBaslar]
     [Display(Name = "Ad Soyad")]
     public string? AdSoyad { get; set; }
 

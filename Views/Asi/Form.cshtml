@@ -1,0 +1,27 @@
+@model AsiFormVM
+<h2>@(Model.Id == 0 ? "Aşı ekle" : "Aşı düzenle") — @Model.HayvanAdi</h2>
+<form asp-action="@(Model.Id == 0 ? "Ekle" : "Duzenle")" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="HayvanId" />
+    <input type="hidden" asp-for="HayvanAdi" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="AsiAdi" class="form-label"></label>
+        <input asp-for="AsiAdi" class="form-control" />
+        <span asp-validation-for="AsiAdi" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="YapildigiTarih" class="form-label"></label>
+            <input asp-for="YapildigiTarih" class="form-control" type="date" />
+            <span asp-validation-for="YapildigiTarih" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="SonrakiDozTarihi" class="form-label"></label>
+            <input asp-for="SonrakiDozTarihi" class="form-control" type="date" />
+            <span asp-validation-for="SonrakiDozTarihi" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">Kaydet</button>
+    <a asp-controller="Hayvan" asp-action="Detay" asp-route-id="@Model.HayvanId" class="btn btn-outline-secondary">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
