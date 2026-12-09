@@ -1,0 +1,43 @@
+@model RandevuFormVM
+<h2>Randevu al</h2>
+<p class="text-muted">Saat listesi, hekimin müsaitliğine ve mevcut randevuların süresine göre dolar. Randevu önce "Bekliyor" olur.</p>
+@if (Model.Hayvanlar.Count == 0)
+{
+    <div class="alert alert-warning">Önce bir evcil hayvan eklemelisiniz. <a asp-controller="Hayvan" asp-action="Ekle">Hayvan ekle</a></div>
+}
+<form asp-action="Olustur" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="HayvanId" class="form-label"></label>
+        <select asp-for="HayvanId" asp-items="Model.Hayvanlar" class="form-select">
+            <option value="">Seçin</option>
+        </select>
+        <span asp-validation-for="HayvanId" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="HizmetId" class="form-label"></label>
+            <select asp-for="HizmetId" asp-items="Model.Hizmetler" class="form-select">
+                <option value="">Seçin</option>
+            </select>
+            <span asp-validation-for="HizmetId" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Tarih" class="form-label"></label>
+            <input asp-for="Tarih" class="form-control" type="date" />
+            <span asp-validation-for="Tarih" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="saatListesi">Uygun saat</label>
+        <select id="saatListesi" class="form-select"></select>
+        <input type="hidden" asp-for="HekimId" />
+        <input type="hidden" asp-for="Baslangic" />
+        <span asp-validation-for="Baslangic" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Randevu oluştur</button>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/randevu.js" asp-append-version="true"></script>
+}

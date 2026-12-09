@@ -1,0 +1,25 @@
+@model List<Randevu>
+<h2>Randevularım</h2>
+@if (User.IsInRole(Roller.Uye) || User.IsInRole(Roller.Admin))
+{
+    <p><a class="btn btn-success" asp-action="Olustur">Yeni randevu</a></p>
+}
+<table class="table bg-white">
+    <thead><tr><th>Tarih</th><th>Hayvan</th><th>Hizmet</th><th>Hekim</th><th>Durum</th></tr></thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td><a asp-action="Detay" asp-route-id="@r.Id">@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</a></td>
+                <td>@r.Hayvan?.Ad</td>
+                <td>@r.Hizmet?.Ad (@r.SureDakika dk)</td>
+                <td>@r.Hekim?.AdSoyad</td>
+                <td><span class="badge @DurumYazisi.Rozet(r.Durum)">@DurumYazisi.Yaz(r.Durum)</span></td>
+            </tr>
+        }
+    </tbody>
+</table>
+@if (Model.Count == 0)
+{
+    <p>Henüz randevunuz yok.</p>
+}

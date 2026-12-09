@@ -1,0 +1,18 @@
+@model Randevu
+<h2>Randevu</h2>
+<div class="kart">
+    <p><span class="badge @DurumYazisi.Rozet(Model.Durum)">@DurumYazisi.Yaz(Model.Durum)</span></p>
+    <p>@Model.Baslangic.ToString("dd.MM.yyyy HH:mm") — @Model.SureDakika dakika</p>
+    <p>Hayvan: @Model.Hayvan?.Ad (@Model.Hayvan?.Tur)</p>
+    <p>Hizmet: @Model.Hizmet?.Ad — <ucret deger="@Model.Ucret" /></p>
+    <p>Hekim: @Model.Hekim?.AdSoyad (@Model.Hekim?.Uzmanlik)</p>
+    @if (!string.IsNullOrEmpty(Model.MuayeneNotu))
+    {
+        <p><strong>Muayene notu:</strong> @Model.MuayeneNotu</p>
+    }
+    @if (!string.IsNullOrEmpty(Model.RedNedeni))
+    {
+        <p><strong>Red nedeni:</strong> @Model.RedNedeni</p>
+    }
+</div>
+<p class="mt-3"><a asp-action="Index">Listeye dön</a></p>
