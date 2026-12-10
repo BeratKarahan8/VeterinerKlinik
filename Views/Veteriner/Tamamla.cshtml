@@ -1,0 +1,15 @@
+@model TamamlaVM
+<h2>Muayene notu</h2>
+<p>@Model.Ozet</p>
+<form asp-action="Tamamla" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Not" class="form-label"></label>
+        <textarea asp-for="Not" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Not" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Tamamla</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

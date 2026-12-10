@@ -1,0 +1,31 @@
+@model List<Randevu>
+<h2>Hekim paneli</h2>
+<table class="table bg-white">
+    <thead><tr><th>Tarih</th><th>Hayvan</th><th>Hizmet</th><th>Hekim</th><th>Durum</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+                <td><a asp-controller="Hayvan" asp-action="Detay" asp-route-id="@r.HayvanId">@r.Hayvan?.Ad</a></td>
+                <td>@r.Hizmet?.Ad</td>
+                <td>@r.Hekim?.AdSoyad</td>
+                <td><span class="badge @DurumYazisi.Rozet(r.Durum)">@DurumYazisi.Yaz(r.Durum)</span></td>
+                <td>
+                    @if (r.Durum == RandevuDurumu.Bekliyor)
+                    {
+                        <form asp-action="Onayla" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@r.Id" />
+                            <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                        </form>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Reddet" asp-route-id="@r.Id">Reddet</a>
+                    }
+                    @if (r.Durum == RandevuDurumu.Onaylandi)
+                    {
+                        <a class="btn btn-sm btn-primary" asp-action="Tamamla" asp-route-id="@r.Id">Not gir</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

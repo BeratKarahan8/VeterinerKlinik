@@ -1,0 +1,15 @@
+@model ReddetVM
+<h2>Randevuyu reddet</h2>
+<p>@Model.Ozet</p>
+<form asp-action="Reddet" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Neden" class="form-label"></label>
+        <textarea asp-for="Neden" class="form-control"></textarea>
+        <span asp-validation-for="Neden" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-danger">Reddet</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
