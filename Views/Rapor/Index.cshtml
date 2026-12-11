@@ -1,0 +1,41 @@
+<h2>Hizmet raporu</h2>
+<p class="text-muted">Bu sayfa veriyi doğrudan veritabanından basmaz. jQuery, <code>GET /api/rapor/hizmetler</code> ucunu çağırır. Sorgu LINQ <code>group by</code> ile kurulur.</p>
+<table class="table bg-white" id="raporTablo">
+    <thead><tr><th>Hizmet</th><th>Randevu sayısı</th><th>Ciro</th></tr></thead>
+    <tbody></tbody>
+</table>
+<h3 class="h6">Ham cevap</h3>
+<pre id="hamJson" class="kart"></pre>
+
+<h3 class="h5 mt-4">Diğer API uçları</h3>
+<ul>
+    <li><code>GET /api/hekimler</code> — 200, hekim DTO listesi</li>
+    <li><code>GET /api/uygun-saatler?hizmetId=1&amp;tarih=2026-12-15</code> — 200 veya 400 / 404</li>
+    <li><code>GET /api/hayvanlar/{id}/asilar</code> — 200 veya 404</li>
+    <li><code>POST /api/hayvanlar/{id}/asilar</code> — 201</li>
+    <li><code>GET /api/rapor/hizmetler</code> — yalnızca admin, 200</li>
+</ul>
+
+@section Scripts {
+    <script>
+        $.getJSON("/api/rapor/hizmetler")
+            .done(function (data) {
+                $("#hamJson").text(JSON.stringify(data, null, 2));
+                var $govde = $("#raporTablo tbody");
+                $.each(data, function (_, satir) {
+                    $govde.append(
+                        $("<tr>")
+                            .append($("<td>").text(satir.hizmetAdi))
+                            .append($("<td>").text(satir.randevuSayisi))
+                            .append($("<td>").text(satir.ciro + " ₺"))
+                    );
+                });
+                if (!data.length) {
+                    $govde.append($("<tr>").append($("<td colspan='3'>").text("Kayıt yok")));
+                }
+            })
+            .fail(function (xhr) {
+                $("#hamJson").text("İstek başarısız: " + xhr.status);
+            });
+    </script>
+}
